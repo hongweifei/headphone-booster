@@ -111,6 +111,58 @@ pactl info
 
 目录中还包含 `logs/` 日志，以及运行期间记录路由、用于异常退出恢复的 `route-state.json`。
 
+### 下载与安装
+
+#### Windows（推荐）
+
+从 [GitHub Releases](https://github.com/hongweifei/headphone-booster/releases) 下载 Windows 安装包（NSIS `.exe`）。
+
+安装器按当前用户安装，不需要管理员权限；安装时可以选择安装目录，完成后会创建开始菜单快捷方式、注册卸载入口，并可以直接启动应用。
+
+第一次使用前仍需按上文「安装虚拟声卡」安装 VB-Cable；应用不内置驱动。
+
+发布包未做代码签名，Windows SmartScreen 可能提示「Windows 已保护你的电脑」。点击「更多信息」→「仍要运行」即可继续。正式分发建议使用代码签名证书，以消除该提示。
+
+卸载：打开 Windows「设置」→「应用」→「已安装的应用」，找到「耳机外放」并选择「卸载」。卸载器会移除开机自启项，但保留 `preferences.json` 与日志；需要彻底清理时，手动删除上文列出的应用数据目录。
+
+#### macOS
+
+从 Releases 下载 `.dmg`，打开后将应用拖入「应用程序」。
+
+发布包未签名、未公证时，Gatekeeper 会阻止首次打开。可以在「访达」中按住 Control 点击应用图标并选择「打开」，或在系统「设置」→「隐私与安全性」中点击「仍要打开」。
+
+使用前需要安装 BlackHole 2ch，方法见上文「安装虚拟声卡」。
+
+卸载：退出应用，将应用从「应用程序」移到废纸篓；按需删除应用数据目录与 BlackHole 2ch。
+
+#### Linux
+
+从 Releases 下载 AppImage、`.deb` 或 `.rpm` 包，具体文件名以 Releases 页面为准。
+
+```bash
+# AppImage
+chmod +x ./headphone-booster-*.AppImage
+./headphone-booster-*.AppImage
+
+# Debian / Ubuntu
+sudo apt install ./headphone-booster-*.deb
+
+# Fedora
+sudo dnf install ./headphone-booster-*.rpm
+```
+
+运行需要 PulseAudio 或 PipeWire（启用 `pipewire-pulse`），以及 `pactl` 与 `libpulse`。
+
+卸载：使用包管理器移除已安装的包（例如 `sudo apt remove headphone-booster` 或 `sudo dnf remove headphone-booster`）；AppImage 直接删除文件即可。按需删除应用数据目录。
+
+#### 升级
+
+下载新版本并覆盖安装即可。`preferences.json` 会保留；如果安装路径发生变化，需要在应用「后台」面板重新开启开机自启。
+
+#### 版本与发布
+
+当前版本为 0.1.0。所有发布包由 GitHub Actions 在推送 `v*` 标签时构建为 draft release，维护者审核后发布。Windows 版本在本地构建并验证；macOS 与 Linux 版本由 CI 构建，首次发布时验证。
+
 ### 从源码构建
 
 需要的环境：
@@ -236,6 +288,58 @@ Gain, limiter, mono, and output device are stored in `preferences.json` in the a
 | Linux | `$XDG_DATA_HOME/com.lo.headphonebooster` (usually `~/.local/share/com.lo.headphonebooster`) |
 
 The directory also contains `logs/` and `route-state.json`, which records routing during a run so it can be restored after an unexpected exit.
+
+### Download and installation
+
+#### Windows (recommended)
+
+Download the Windows installer (NSIS `.exe`) from [GitHub Releases](https://github.com/hongweifei/headphone-booster/releases).
+
+The installer installs for the current user and does not require administrator rights. It lets you choose the installation directory, creates a Start menu shortcut, registers an uninstall entry, and offers to launch the app when finished.
+
+VB-Cable is still required for first use; see Install a virtual audio device above. The driver is not bundled.
+
+The packages are not code-signed, so Windows SmartScreen may warn that Windows protected your PC. Click More info → Run anyway to continue. A code signing certificate is recommended for official distribution.
+
+To uninstall, open Settings → Apps → Installed apps, select Headphone Booster, and choose Uninstall. The uninstaller removes the start-at-login entry but keeps `preferences.json` and the logs. To remove everything, delete the application data directory listed above.
+
+#### macOS
+
+Download the `.dmg` from Releases, open it, and drag the app into Applications.
+
+Without signing or notarization, Gatekeeper blocks the first launch. Control-click the app in Finder and choose Open, or allow it under System Settings → Privacy & Security → Open Anyway.
+
+BlackHole 2ch is required; see Install a virtual audio device above.
+
+To uninstall, quit the app and move it from Applications to the Trash. Delete the application data directory and BlackHole 2ch if they are no longer needed.
+
+#### Linux
+
+Download the AppImage, `.deb`, or `.rpm` package from Releases. Use the file names shown on the Releases page.
+
+```bash
+# AppImage
+chmod +x ./headphone-booster-*.AppImage
+./headphone-booster-*.AppImage
+
+# Debian / Ubuntu
+sudo apt install ./headphone-booster-*.deb
+
+# Fedora
+sudo dnf install ./headphone-booster-*.rpm
+```
+
+Running requires PulseAudio or PipeWire with `pipewire-pulse`, plus `pactl` and `libpulse`.
+
+To uninstall, remove the installed package with your package manager (for example `sudo apt remove headphone-booster` or `sudo dnf remove headphone-booster`), or delete the AppImage. Delete the application data directory if needed.
+
+#### Upgrading
+
+Download a newer version and install it over the existing one. `preferences.json` is preserved. If the installation path changes, re-enable start at login in the Background panel.
+
+#### Version and releases
+
+The current version is 0.1.0. All packages are built by GitHub Actions when a `v*` tag is pushed and uploaded as a draft release, which a maintainer reviews and publishes. The Windows build is verified locally; the macOS and Linux builds are produced by CI and are verified at the first release.
 
 ### Building from source
 
