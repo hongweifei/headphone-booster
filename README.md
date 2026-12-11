@@ -141,14 +141,14 @@ pactl info
 
 ```bash
 # AppImage
-chmod +x ./headphone-booster-*.AppImage
-./headphone-booster-*.AppImage
+chmod +x ./Headphone.Booster_*.AppImage
+./Headphone.Booster_*.AppImage
 
 # Debian / Ubuntu
-sudo apt install ./headphone-booster-*.deb
+sudo apt install ./Headphone.Booster_*.deb
 
 # Fedora
-sudo dnf install ./headphone-booster-*.rpm
+sudo dnf install ./Headphone.Booster-*.rpm
 ```
 
 运行需要 PulseAudio 或 PipeWire（启用 `pipewire-pulse`），以及 `pactl` 与 `libpulse`。
@@ -161,7 +161,7 @@ sudo dnf install ./headphone-booster-*.rpm
 
 #### 版本与发布
 
-当前版本为 0.1.0。所有发布包由 GitHub Actions 在推送 `v*` 标签时构建为 draft release，维护者审核后发布。Windows 版本在本地构建并验证；macOS 与 Linux 版本由 CI 构建，首次发布时验证。
+当前版本为 0.1.0。所有发布包由 GitHub Actions 在推送 `v*` 标签时构建为 draft release，维护者审核后发布。Windows 版本已在本地构建；macOS 与 Linux 版本由 CI 构建，首次发布时验证。
 
 ### 从源码构建
 
@@ -319,14 +319,14 @@ Download the AppImage, `.deb`, or `.rpm` package from Releases. Use the file nam
 
 ```bash
 # AppImage
-chmod +x ./headphone-booster-*.AppImage
-./headphone-booster-*.AppImage
+chmod +x ./Headphone.Booster_*.AppImage
+./Headphone.Booster_*.AppImage
 
 # Debian / Ubuntu
-sudo apt install ./headphone-booster-*.deb
+sudo apt install ./Headphone.Booster_*.deb
 
 # Fedora
-sudo dnf install ./headphone-booster-*.rpm
+sudo dnf install ./Headphone.Booster-*.rpm
 ```
 
 Running requires PulseAudio or PipeWire with `pipewire-pulse`, plus `pactl` and `libpulse`.
@@ -339,7 +339,7 @@ Download a newer version and install it over the existing one. `preferences.json
 
 #### Version and releases
 
-The current version is 0.1.0. All packages are built by GitHub Actions when a `v*` tag is pushed and uploaded as a draft release, which a maintainer reviews and publishes. The Windows build is verified locally; the macOS and Linux builds are produced by CI and are verified at the first release.
+The current version is 0.1.0. All packages are built by GitHub Actions when a `v*` tag is pushed and uploaded as a draft release, which a maintainer reviews and publishes. The Windows build is produced locally; the macOS and Linux builds are produced by CI and are verified at the first release.
 
 ### Building from source
 
