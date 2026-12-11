@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows (NSIS)
+            platform: windows-latest
+            args: "--bundles nsis"
+          - name: macOS (Apple Silicon)
+            platform: macos-latest
+            target: aarch64-apple-darwin
+            args: "--target aarch64-apple-darwin --bundles dmg"
+          - name: macOS (Intel)
+            platform: macos-latest
+            target: x86_64-apple-darwin
+            args: "--target x86_64-apple-darwin --bundles dmg"
+          - name: Linux (AppImage, deb, rpm)
+            platform: ubuntu-22.04
+            args: "--bundles appimage,deb,rpm"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Add macOS targets
+        if: startsWith(matrix.platform, 'macos')
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Cache Rust artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential curl wget file \
+            libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
+            libxdo-dev libssl-dev \
+            libpulse-dev libasound2-dev \
+            patchelf libfuse2 rpm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build and create draft release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        with:
+          tagName: v__VERSION__
+          releaseName: "Headphone Booster v__VERSION__"
+          releaseBody: |
+            耳机外放 Headphone Booster v__VERSION__
+
+            安装 / Install
+            - Windows: 下载 `*_x64-setup.exe`（NSIS，当前用户安装，无需管理员权限）。
+            - macOS: 下载对应芯片的 `.dmg`（Apple Silicon 选择 `aarch64`，Intel 选择 `x64`）。
+            - Linux: 下载 `.AppImage`（添加执行权限后运行）、`.deb` 或 `.rpm`。
+            - 本版本未做代码签名 / Builds are unsigned: Windows SmartScreen 与 macOS Gatekeeper 可能提示，请确认来源后手动允许。
+            - 卸载时保留设置与日志目录；Windows 卸载会移除开机自启项。
+
+            完整说明 / Full instructions: https://github.com/hongweifei/headphone-booster#readme
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}

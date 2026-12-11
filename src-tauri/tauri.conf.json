@@ -30,12 +30,40 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "publisher": "hongweifei",
+    "copyright": "Copyright © 2026 hongweifei",
+    "category": "Music",
+    "shortDescription": "系统声音增益后从耳机播放 / Boost system audio and route it to your headphones",
+    "longDescription": "耳机外放将系统播放的声音采集后增益、限幅，再从耳机输出。提供托盘控制、开机自启与偏好持久化。\n\nHeadphone Booster captures system audio, applies gain and limiting, then plays it through your headphones. It includes tray controls, launch-at-login and persistent preferences.",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
+    "homepage": "https://github.com/hongweifei/headphone-booster",
+    "createUpdaterArtifacts": false,
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.png",
       "icons/icon.ico"
-    ]
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": true,
+        "startMenuFolder": "Headphone Booster",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "./installer-hooks.nsh"
+      }
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libpulse0"]
+      }
+    }
   }
 }
