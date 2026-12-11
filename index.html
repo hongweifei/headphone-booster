@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>耳机外放</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="masthead">
+        <div class="masthead__heading">
+          <h1 class="masthead__title">耳机外放</h1>
+          <p class="masthead__subtitle">系统级增益与限幅，让耳机在桌面上也能听得见</p>
+        </div>
+        <div class="status" id="status-pill" data-state="idle">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__text" id="status-text" role="status" aria-live="polite">已停止</span>
+        </div>
+      </header>
+
+      <div class="banner" id="error-banner" role="alert" hidden>
+        <div class="banner__body">
+          <span class="banner__label">错误</span>
+          <p class="banner__message" id="error-message"></p>
+        </div>
+        <button type="button" class="banner__close" id="dismiss-error" aria-label="关闭错误提示">关闭</button>
+      </div>
+
+      <main class="stack">
+        <section class="panel console" aria-label="音频控制">
+          <div class="console__gain">
+            <div class="gain__head">
+              <label class="gain__label" for="gain-slider">增益</label>
+              <div class="gain__readout" aria-hidden="true">
+                <span id="gain-number">+12.0</span>
+                <span class="gain__unit">dB</span>
+              </div>
+            </div>
+            <input
+              class="gain__slider"
+              id="gain-slider"
+              type="range"
+              min="0"
+              max="30"
+              step="0.5"
+              value="12"
+              aria-valuetext="+12.0 dB"
+            />
+            <div class="gain__scale" aria-hidden="true">
+              <span>0</span>
+              <span>10</span>
+              <span>20</span>
+              <span>30</span>
+            </div>
+          </div>
+
+          <div class="console__switches">
+            <button
+              type="button"
+              class="switch"
+              id="limiter-switch"
+              role="switch"
+              aria-checked="true"
+              aria-labelledby="limiter-name"
+              aria-describedby="limiter-hint"
+            >
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              <span class="switch__text">
+                <span class="switch__name" id="limiter-name">限幅器</span>
+                <span class="switch__hint" id="limiter-hint">防止增益后削波</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="switch"
+              id="mono-switch"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="mono-name"
+              aria-describedby="mono-hint"
+            >
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              <span class="switch__text">
+                <span class="switch__name" id="mono-name">单声道</span>
+                <span class="switch__hint" id="mono-hint">合并左右声道</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="console__meters">
+            <div class="meters__head">
+              <span class="meters__title">电平</span>
+              <span class="reduction" id="reduction-readout" hidden></span>
+            </div>
+            <div class="meters__rows">
+              <div class="meter">
+                <span class="meter__label" aria-hidden="true">L</span>
+                <div
+                  class="meter__track"
+                  id="meter-l"
+                  role="meter"
+                  aria-label="左声道电平"
+                  aria-valuemin="-60"
+                  aria-valuemax="0"
+                  aria-valuenow="-60"
+                  aria-valuetext="静音"
+                >
+                  <span class="meter__fill" id="meter-l-fill"></span>
+                  <span class="meter__peak" id="meter-l-peak"></span>
+                </div>
+                <span class="meter__value" id="meter-l-value" aria-hidden="true">−∞ dBFS</span>
+              </div>
+              <div class="meter">
+                <span class="meter__label" aria-hidden="true">R</span>
+                <div
+                  class="meter__track"
+                  id="meter-r"
+                  role="meter"
+                  aria-label="右声道电平"
+                  aria-valuemin="-60"
+                  aria-valuemax="0"
+                  aria-valuenow="-60"
+                  aria-valuetext="静音"
+                >
+                  <span class="meter__fill" id="meter-r-fill"></span>
+                  <span class="meter__peak" id="meter-r-peak"></span>
+                </div>
+                <span class="meter__value" id="meter-r-value" aria-hidden="true">−∞ dBFS</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <ol class="path" id="signal-path" aria-label="信号路径" data-active="false">
+          <li class="path__step" data-step="source">
+            <span class="path__dot" aria-hidden="true"></span>
+            <span class="path__label">系统声音</span>
+          </li>
+          <li class="path__link" aria-hidden="true"></li>
+          <li class="path__step" data-step="capture">
+            <span class="path__dot" aria-hidden="true"></span>
+            <span class="path__label">采集</span>
+          </li>
+          <li class="path__link" aria-hidden="true"></li>
+          <li class="path__step" data-step="gain">
+            <span class="path__dot" aria-hidden="true"></span>
+            <span class="path__label">增益</span>
+          </li>
+          <li class="path__link" aria-hidden="true"></li>
+          <li class="path__step" data-step="limiter">
+            <span class="path__dot" aria-hidden="true"></span>
+            <span class="path__label">限幅</span>
+          </li>
+          <li class="path__link" aria-hidden="true"></li>
+          <li class="path__step" data-step="output">
+            <span class="path__dot" aria-hidden="true"></span>
+            <span class="path__label">输出</span>
+          </li>
+        </ol>
+
+        <section class="panel routing" aria-label="输出与运行">
+          <div class="field">
+            <label class="field__label" for="device-select">输出设备</label>
+            <div class="field__row">
+              <select id="device-select" class="select">
+                <option value="">跟随系统默认输出</option>
+              </select>
+              <button type="button" class="button" id="refresh-devices">刷新</button>
+            </div>
+          </div>
+          <div class="action">
+            <button type="button" class="button button--primary" id="toggle-engine">开始外放</button>
+          </div>
+        </section>
+
+        <section class="panel background" aria-labelledby="background-title">
+          <div class="background__head">
+            <h2 class="background__title" id="background-title">后台</h2>
+          </div>
+          <button
+            type="button"
+            class="switch background__switch"
+            id="autostart-switch"
+            role="switch"
+            aria-checked="false"
+            aria-labelledby="autostart-name"
+            aria-describedby="autostart-hint autostart-note"
+            disabled
+          >
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            <span class="switch__text">
+              <span class="switch__name" id="autostart-name">开机自启</span>
+              <span class="switch__hint" id="autostart-hint">登录系统后自动在后台启动并开始外放</span>
+            </span>
+          </button>
+          <p class="background__note" id="autostart-note">关闭窗口后继续在后台运行，从系统托盘恢复；托盘菜单可以开始、停止外放或退出。</p>
+        </section>
+
+        <section class="info" aria-label="引擎信息">
+          <div class="info__cell">
+            <span class="info__label">后端</span>
+            <span class="info__value" id="info-backend">—</span>
+          </div>
+          <div class="info__cell">
+            <span class="info__label">采集</span>
+            <span class="info__value" id="info-capture">—</span>
+          </div>
+          <div class="info__cell">
+            <span class="info__label">输出</span>
+            <span class="info__value" id="info-output">—</span>
+          </div>
+          <div class="info__cell">
+            <span class="info__label">格式</span>
+            <span class="info__value" id="info-format">—</span>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <p>桌面其他应用的声音将经过增益处理后输出到所选设备；停止后自动恢复系统默认输出。关闭窗口后应用继续在后台运行，可从系统托盘恢复。</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

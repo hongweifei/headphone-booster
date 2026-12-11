@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/audio-engine", "src-tauri"]
+resolver = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

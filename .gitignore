@@ -1,0 +1,30 @@
+# 依赖
+/node_modules
+
+# 构建产物
+/dist
+/target
+
+# Tauri 生成文件
+/src-tauri/gen
+/src-tauri/target
+
+# 本地工具
+/tools
+
+# 日志
+*.log
+npm-debug.log*
+
+# 本地运行数据
+preferences.json
+route-state.json
+
+# 根目录截图
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+
+# macOS
+.DS_Store

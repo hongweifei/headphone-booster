@@ -1,0 +1,30 @@
+[package]
+name = "headphone-booster"
+version = "0.1.0"
+edition = "2021"
+description = "耳机外放：系统声音增益、限幅后从耳机播放"
+authors = ["Headphone Booster"]
+license = "MIT"
+
+[lib]
+name = "headphone_booster_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+# Tauri CLI 在生产构建时启用；用于把 dist 资源嵌入二进制。
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+audio-engine = { path = "../crates/audio-engine" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
