@@ -40,7 +40,9 @@ jobs:
         uses: Swatinem/rust-cache@v2
 
       - name: Test audio engine
-        run: cargo test -p audio-engine
+        # GitHub's Windows runners have no audio endpoints, so the test that
+        # enumerates physical output devices cannot pass there.
+        run: cargo test -p audio-engine -- --skip list_output_devices_succeeds_on_sta_thread
 
       - name: Check workspace
         run: cargo check --workspace --all-targets
