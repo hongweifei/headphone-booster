@@ -91,7 +91,7 @@ pactl info
 
 #### 5. 开机自启
 
-在「后台」面板或托盘菜单中开启「开机自启」。登录系统后，应用以 `--autostart` 参数在后台启动，窗口保持隐藏，并按已保存的设置自动开始外放；如果启动失败，窗口会显示以提示原因。自启项指向当前可执行文件；移动应用后需要重新开启开机自启。
+在「后台」面板或托盘菜单中开启「开机自启」。登录系统后，应用以 `--autostart` 参数在后台启动，窗口保持隐藏，并按已保存的设置自动开始外放；如果启动失败，窗口会显示。自启项指向当前可执行文件；移动应用后需要重新开启开机自启。
 
 #### 6. 单实例
 
@@ -107,7 +107,7 @@ pactl info
 | --- | --- |
 | Windows | `%APPDATA%\com.lo.headphonebooster` |
 | macOS | `~/Library/Application Support/com.lo.headphonebooster` |
-| Linux | `~/.config/com.lo.headphonebooster` |
+| Linux | `$XDG_DATA_HOME/com.lo.headphonebooster`（通常为 `~/.local/share/com.lo.headphonebooster`） |
 
 目录中还包含 `logs/` 日志，以及运行期间记录路由、用于异常退出恢复的 `route-state.json`。
 
@@ -219,7 +219,7 @@ Before starting, set the system output volume and the volume control on the head
 
 #### 5. Start at login
 
-Turn on 开机自启 (Start at login) in the 后台 (Background) panel or from the tray menu. At login, the app starts hidden with the `--autostart` argument and begins playback using the saved settings. If playback cannot start, the window is shown with the error. The login item points to the current executable, so re-enable it after moving the app.
+Turn on 开机自启 (Start at login) in the 后台 (Background) panel or from the tray menu. At login, the app starts hidden with the `--autostart` argument and begins playback using the saved settings. If playback cannot start, the window is shown. The login item points to the current executable, so re-enable it after moving the app.
 
 #### 6. Single instance
 
@@ -233,7 +233,7 @@ Gain, limiter, mono, and output device are stored in `preferences.json` in the a
 | --- | --- |
 | Windows | `%APPDATA%\com.lo.headphonebooster` |
 | macOS | `~/Library/Application Support/com.lo.headphonebooster` |
-| Linux | `~/.config/com.lo.headphonebooster` |
+| Linux | `$XDG_DATA_HOME/com.lo.headphonebooster` (usually `~/.local/share/com.lo.headphonebooster`) |
 
 The directory also contains `logs/` and `route-state.json`, which records routing during a run so it can be restored after an unexpected exit.
 
